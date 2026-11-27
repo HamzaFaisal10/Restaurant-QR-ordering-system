@@ -1,5 +1,5 @@
 import bcrypt from "bcryptjs";
-import { and, eq, inArray, lt, notInArray, sql } from "drizzle-orm";
+import { and, eq, inArray, lt, sql } from "drizzle-orm";
 import { getDb, execRaw } from "./index";
 import * as t from "./schema";
 import { SCHEMA_SQL, TABLES } from "./migration-sql";
@@ -385,7 +385,7 @@ async function seedVenue(sv: SeedVenue, passwordHash: string, seedBase: number) 
   }
 
   // Live orders, kept fresh by refreshLiveSeed().
-  const live = buildLiveOrders(ctx, seq, seedBase);
+  const live = [...buildLiveOrders(ctx, seq, seedBase), buildUnpaidTable(ctx, seq, seedBase, tableIds[7])];
   const all = [...history, ...live];
   await insertChunked(t.orders, all.map((x) => x.order));
   await insertChunked(t.orderItems, all.flatMap((x) => x.lines));
@@ -462,6 +462,26 @@ function buildLiveOrders(ctx: GenCtx, seq: { n: number }, seedBase: number) {
   });
 }
 
+/** A finished but unpaid table, so the floor screen shows a real bill request. */
+function buildUnpaidTable(ctx: GenCtx, seq: { n: number }, seedBase: number, tableId: string) {
+  const r = rng(seedBase + 777);
+  seq.n += 1;
+  const createdAt = new Date(Date.now() - 42 * 60000);
+  const built = buildOrder(ctx, r, createdAt, `A-${seq.n}`, "served");
+  const o = built.order;
+  o.type = "table";
+  o.tableId = tableId;
+  o.pickupAt = null;
+  o.customerName = null;
+  o.status = "served";
+  o.paymentMethod = "counter";
+  o.paymentStatus = "unpaid";
+  o.cardBrand = null;
+  o.cardLast4 = null;
+  o.seedOffsetMin = 42;
+  return built;
+}
+
 /**
  * Keeps the seeded sample tickets looking current: an untouched seeded ticket keeps its original age,
  * and history is topped up to "20 minutes ago" so dashboards always show today's trade.
@@ -476,7 +496,8 @@ export async function refreshLiveSeed(venueId: string) {
       and(
         eq(t.orders.venueId, venueId),
         eq(t.orders.isSeed, true),
-        notInArray(t.orders.status, ["served", "collected", "cancelled"]),
+        sql`(${t.orders.status} not in ('served','collected','cancelled') or ${t.orders.paymentStatus} = 'unpaid')`,
+        sql`${t.orders.seedOffsetMin} is not null`,
         lt(t.orders.createdAt, new Date(now - 60 * 60000))
       )
     );
@@ -484,6 +505,7 @@ export async function refreshLiveSeed(venueId: string) {
     if (s.off == null) continue;
     const shift = now - s.off * 60000 - s.createdAt.getTime();
     await db.execute(sql`update orders set created_at = created_at + (${shift} || ' milliseconds')::interval,
+      completed_at = case when completed_at is null then null else completed_at + (${shift} || ' milliseconds')::interval end,
       ready_at = case when ready_at is null then null else ${new Date(now - 2 * 60000)} end,
       pickup_at = case when pickup_at is null then null else ${new Date(now + 15 * 60000)} end
       where id = ${s.id}`);
