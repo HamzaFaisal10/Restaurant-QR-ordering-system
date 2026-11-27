@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paprika: #d7263d;
+  --color-paprika-dark: #a81d2f;
+  --color-paprika-soft: #fde7e9;
+  --color-espresso: #231a17;
+  --color-espresso-2: #2a201e;
+  --color-espresso-3: #3a2e2b;
+  --color-ink-2: #4a403c;
+  --color-muted: #6b625e;
+  --color-faint: #a39a95;
+  --color-stone: #f1f0ee;
+  --color-line: #e6e3df;
+  --color-line-2: #efedea;
+  --color-field: #ddd8d3;
+  --color-sky: #0ea5e9;
+  --color-amber: #f59e0b;
+  --color-ok: #22c55e;
+  --color-late: #ef4444;
+
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "DM Serif Display", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-urdu: "Noto Nastaliq Urdu", "Outfit", serif;
+}
+
+html,
+body {
+  background: #ffffff;
+  color: var(--color-espresso);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+[dir="rtl"] .font-serif,
+[dir="rtl"] {
+  font-family: var(--font-urdu);
+}
+[dir="rtl"] .num,
+.num {
+  font-family: var(--font-sans);
+}
+.urdu {
+  font-family: var(--font-urdu);
+  line-height: 1.9;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgba(14, 165, 233, 0);
+  }
+}
+.anim-sheet {
+  animation: sheet-up 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.anim-fade {
+  animation: fade-in 0.2s ease-out;
+}
+.anim-pop {
+  animation: pop-in 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.anim-new {
+  animation: pulse-ring 1.4s ease-out 3;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}
