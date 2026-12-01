@@ -33,6 +33,7 @@ export default async function MenuPage(props: PageProps<"/admin/menu">) {
         </div>
       </div>
       <MenuEditor
+        key={menu.categories.map((c) => c.id).join(",")}
         currency={venue.currency}
         activeCat={activeCat}
         cats={menu.categories.map((c) => ({ id: c.id, name: c.name, nameUr: c.nameUr, isAvailable: c.isAvailable, schedule: c.schedule, count: menu.items.filter((i) => i.categoryId === c.id).length }))}

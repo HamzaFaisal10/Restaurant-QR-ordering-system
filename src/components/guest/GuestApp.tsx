@@ -5,7 +5,7 @@ import type { CartLine, GuestItem, GuestPayload } from "@/lib/guest-types";
 import { computeTotals, bpToPct } from "@/lib/pricing";
 import { formatMoney } from "@/lib/util";
 import { FoodPhoto, Icon, Spinner } from "../ui";
-import { DICTS, LangCtx, type Lang } from "./i18n";
+import { DICTS, LangCtx, trTerm, type Lang } from "./i18n";
 import { ItemSheet, type SheetResult } from "./ItemSheet";
 import { CardForm, emptyCard, validateCard, type CardState } from "./CardForm";
 
@@ -364,7 +364,7 @@ function MenuView({
           <span className="rounded-full bg-espresso px-3 py-1.5 text-[12px] font-semibold text-white">
             {context.mode === "table" ? (
               <>
-                {t.table} <span className="num">{context.tableLabel}</span> · {context.areaName}
+                {t.table} <span className="num">{context.tableLabel}</span> · {trTerm(lang, context.areaName)}
               </>
             ) : (
               t.pickup
@@ -375,7 +375,7 @@ function MenuView({
       <div className="px-[18px] pt-2.5">
         <h1 className="font-serif text-[30px] leading-[1.1]">{venue.name}</h1>
         <p className="mt-1 text-[13px] text-muted">
-          {venue.tagline} · {status.openNow ? status.openLabel : <span className="font-semibold text-paprika-dark">{status.openLabel}</span>}
+          {trTerm(lang, venue.tagline)} · {status.openNow ? trTerm(lang, status.openLabel) : <span className="font-semibold text-paprika-dark">{status.openLabel}</span>}
           {venue.wifi && (
             <>
               {" "}
@@ -479,7 +479,7 @@ function MenuView({
                       <span className="num text-[13px] font-bold text-paprika">{money(s.price)}</span>
                       {s.originalPrice > s.price && <span className="num text-[11.5px] text-muted line-through">{money(s.originalPrice)}</span>}
                     </div>
-                    <div className="mt-0.5 text-[11px] text-muted">{s.left != null ? `${s.left} left · ` : ""}{s.untilLabel}</div>
+                    <div className="mt-0.5 text-[11px] text-muted">{s.left != null ? `${s.left} left · ` : ""}{trTerm(lang, s.untilLabel)}</div>
                   </div>
                 </button>
               );
@@ -558,10 +558,10 @@ function ItemRow({
         <div className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-muted">{L(item.description, item.descriptionUr)}</div>
         {(item.tags.length > 0 || item.specialId) && (
           <div className="mt-1.5 flex flex-wrap gap-1">
-            {item.specialId && <span className="rounded-full bg-paprika px-2 py-0.5 text-[11px] font-semibold text-white">Special</span>}
+            {item.specialId && <span className="rounded-full bg-paprika px-2 py-0.5 text-[11px] font-semibold text-white">{L("Special", "خاص")}</span>}
             {item.tags.map((tag) => (
               <span key={tag} className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${tagStyle(tag)}`}>
-                {tag}
+                {L(tag, trTerm("ur", tag))}
               </span>
             ))}
           </div>

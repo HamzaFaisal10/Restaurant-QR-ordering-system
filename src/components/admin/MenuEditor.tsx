@@ -14,7 +14,11 @@ type It = { id: string; categoryId: string; name: string; price: number; photo: 
 function useDragList<T extends { id: string }>(initial: T[], onDrop: (ids: string[]) => void) {
   const [list, setList] = useState(initial);
   const [drag, setDrag] = useState<string | null>(null);
-  useEffect(() => setList(initial), [initial]);
+  // Sync from server props only when their content changes. `initial` is a new
+  // array on every render, so depending on it directly loops forever.
+  const sig = JSON.stringify(initial);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => setList(initial), [sig]);
   const bind = (id: string) => ({
     draggable: true,
     onDragStart: () => setDrag(id),
@@ -56,6 +60,7 @@ export function MenuEditor({ cats, items, activeCat, currency }: { cats: Cat[]; 
   const itemDrag = useDragList(visible, (ids) => a.run(() => reorder("items", ids)));
   const cat = cats.find((c) => c.id === activeCat);
   const [newCat, setNewCat] = useState("");
+  const [adding, setAdding] = useState(false);
   const [editing, setEditing] = useState(false);
   const dec = currency === "PKR" ? 0 : 2;
 
@@ -95,21 +100,30 @@ export function MenuEditor({ cats, items, activeCat, currency }: { cats: Cat[]; 
           </div>
         ))}
         <form
-          onSubmit={(e) => {
+          onSubmit={async (e) => {
             e.preventDefault();
-            a.run(
-              async () => {
-                const r = await addCategory(newCat);
-                if (r && "id" in r && r.id) router.push(`/admin/menu?cat=${r.id}`);
-                return r && "error" in r ? r : undefined;
-              },
-              () => setNewCat("")
-            );
+            const name = newCat;
+            a.setError(null);
+            setAdding(true);
+            try {
+              const r = await addCategory(name);
+              if (r && "error" in r && r.error) {
+                a.setError(r.error);
+                return;
+              }
+              setNewCat("");
+              if (r && "id" in r && r.id) router.push(`/admin/menu?cat=${r.id}`);
+              router.refresh();
+            } catch (err) {
+              a.setError((err as Error).message || "Something went wrong");
+            } finally {
+              setAdding(false);
+            }
           }}
           className="m-2 flex gap-2"
         >
           <input value={newCat} onChange={(e) => setNewCat(e.target.value)} placeholder="New category" aria-label="New category name" className={inputCls} />
-          <Btn kind="soft" disabled={!newCat.trim()}>
+          <Btn kind="soft" disabled={!newCat.trim() || adding} pending={adding}>
             Add
           </Btn>
         </form>

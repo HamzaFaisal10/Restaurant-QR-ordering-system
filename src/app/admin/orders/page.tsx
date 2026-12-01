@@ -209,6 +209,7 @@ export default async function OrdersPage(props: PageProps<"/admin/orders">) {
             </div>
             {selected.note && <p className="mt-2 rounded-lg bg-[#FEF3C7] px-3 py-2 text-[13px]">Note: {selected.note}</p>}
             <OrderActions
+              key={`${selected.id}-${selected.refundedAmount}-${selected.paymentStatus}-${selected.status}`}
               id={selected.id}
               total={selected.total}
               refunded={selected.refundedAmount}

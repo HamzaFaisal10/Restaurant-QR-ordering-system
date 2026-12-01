@@ -157,3 +157,20 @@ export const LangCtx = createContext<{ lang: Lang; t: Dict }>({ lang: "en", t: e
 export function useT() {
   return useContext(LangCtx);
 }
+
+const UR_TERMS: Record<string, string> = {
+  "Open 24 hours": "24 گھنٹے کھلا",
+  "until close": "بند ہونے تک",
+  Veg: "سبزی",
+  Vegan: "ویگن",
+  Spicy: "تیز",
+  Special: "خاص",
+  Inside: "اندر",
+  Rooftop: "چھت",
+  "Family hall": "فیملی ہال",
+  Cafe: "کیفے",
+};
+/** Translate a few fixed labels that come from data (tags, area names, hours). */
+export function trTerm(lang: Lang, s: string) {
+  return lang === "ur" ? UR_TERMS[s] ?? s : s;
+}

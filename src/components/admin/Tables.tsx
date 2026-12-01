@@ -55,7 +55,7 @@ export function Tables({ areas, origin }: { areas: A[]; origin: string }) {
                 <input defaultValue={ar.closedMessage} onBlur={(e) => e.target.value !== ar.closedMessage && a.run(() => setArea(ar.id, { closedMessage: e.target.value }))} className={`${inputCls} mt-1.5`} />
               </label>
             )}
-            <div className="mt-3.5 grid grid-cols-[repeat(auto-fill,minmax(128px,1fr))] gap-2.5">
+            <div className="mt-3.5 grid grid-cols-[repeat(auto-fill,minmax(160px,1fr))] gap-2.5">
               {ar.tables.map((tb) => (
                 <div key={tb.id} className="group relative flex flex-col items-center gap-1.5 rounded-xl border border-line bg-white p-2.5">
                   <div className="h-[84px] w-[84px]" dangerouslySetInnerHTML={{ __html: tb.svg }} role="img" aria-label={`QR code for table ${tb.label}`} />
