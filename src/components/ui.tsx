@@ -236,8 +236,4 @@ export function usePoll<T>(url: string | null, ms = 2500, initial?: T) {
   return { data, error, refresh: () => setTick((x) => x + 1), setData };
 }
 
-export function mmss(ms: number) {
-  const s = Math.max(0, Math.floor(ms / 1000));
-  const m = Math.floor(s / 60);
-  return `${m}:${String(s % 60).padStart(2, "0")}`;
-}
+export { mmss } from "@/lib/util";
