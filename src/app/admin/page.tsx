@@ -2,7 +2,7 @@ import Link from "next/link";
 import { requireAdmin } from "@/lib/admin";
 import { getDashboard } from "@/lib/dashboard";
 import { fmtDate, formatMoney, zonedParts } from "@/lib/util";
-import { mmss } from "@/components/ui";
+import { mmss } from "@/lib/util";
 
 export const metadata = { title: "Dashboard" };
 

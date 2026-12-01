@@ -4,10 +4,10 @@ import * as t from "@/db/schema";
 import { requireAdmin } from "@/lib/admin";
 import { db } from "@/lib/data";
 import { fmtTime, formatMoney, startOfLocalDay } from "@/lib/util";
+import { mmss } from "@/lib/util";
 import { AutoRefresh } from "@/components/admin/AutoRefresh";
 import { OrderActions } from "@/components/admin/OrderDetail";
 import { Pill } from "@/components/admin/kit";
-import { mmss } from "@/components/ui";
 
 export const metadata = { title: "Live orders" };
 

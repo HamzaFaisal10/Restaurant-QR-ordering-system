@@ -146,7 +146,7 @@ export function MenuEditor({ cats, items, activeCat, currency }: { cats: Cat[]; 
                         {t}
                       </Pill>
                     ))}
-                    {it.groups > 0 && <Pill>{it.groups} option groups</Pill>}
+                    {it.groups > 0 && <Pill>{it.groups} option {it.groups === 1 ? "group" : "groups"}</Pill>}
                     {it.station && <Pill>{it.station}</Pill>}
                   </div>
                 </div>
