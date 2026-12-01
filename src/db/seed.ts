@@ -497,19 +497,21 @@ export async function refreshLiveSeed(venueId: string) {
         eq(t.orders.isSeed, true),
         sql`(${t.orders.status} not in ('served','collected','cancelled') or ${t.orders.paymentStatus} = 'unpaid')`,
         sql`${t.orders.seedOffsetMin} is not null`,
-        lt(t.orders.createdAt, new Date(now - 60 * 60000))
+        lt(t.orders.createdAt, new Date(now - 20 * 60000))
       )
     );
   for (const s of stale) {
     if (s.off == null) continue;
+    // Keep each seeded ticket close to its intended age (within ~20 minutes).
+    if (now - s.createdAt.getTime() < (s.off + 20) * 60000) continue;
     const shift = now - s.off * 60000 - s.createdAt.getTime();
-    await db.execute(sql`update orders set created_at = created_at + (${shift} || ' milliseconds')::interval,
-      completed_at = case when completed_at is null then null else completed_at + (${shift} || ' milliseconds')::interval end,
-      ready_at = case when ready_at is null then null else ${new Date(now - 2 * 60000)} end,
-      pickup_at = case when pickup_at is null then null else ${new Date(now + 15 * 60000)} end
+    await db.execute(sql`update orders set created_at = created_at + (${String(Math.round(shift))}::bigint * interval '1 millisecond'),
+      completed_at = case when completed_at is null then null else completed_at + (${String(Math.round(shift))}::bigint * interval '1 millisecond') end,
+      ready_at = case when ready_at is null then null else ${new Date(now - 2 * 60000).toISOString()}::timestamptz end,
+      pickup_at = case when pickup_at is null then null else ${new Date(now + 15 * 60000).toISOString()}::timestamptz end
       where id = ${s.id}`);
-    await db.execute(sql`update order_items set started_at = case when started_at is null then null else started_at + (${shift} || ' milliseconds')::interval end,
-      ready_at = case when ready_at is null then null else ${new Date(now - 2 * 60000)} end
+    await db.execute(sql`update order_items set started_at = case when started_at is null then null else started_at + (${String(Math.round(shift))}::bigint * interval '1 millisecond') end,
+      ready_at = case when ready_at is null then null else ${new Date(now - 2 * 60000).toISOString()}::timestamptz end
       where order_id = ${s.id}`);
   }
   await topUpHistory(venueId);

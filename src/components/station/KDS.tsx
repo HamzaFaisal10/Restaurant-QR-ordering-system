@@ -173,7 +173,7 @@ export function KDS({ initial, staffName }: { initial: Board; staffName: string 
           </a>
           <button onClick={logout} className="flex items-center gap-2 hover:text-white" title={`Signed in as ${staffName}`}>
             <Icon name="logout" className="h-[18px] w-[18px]" />
-            <span className="hidden lg:inline">{staffName.split(" ")[0]}</span>
+            <span className="hidden lg:inline">{staffName.split(" ")[0]} · Sign out</span>
           </button>
           <span className="font-mono text-[22px] font-bold text-white">{clock}</span>
         </div>
