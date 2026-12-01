@@ -14,8 +14,30 @@ export function ensureDb() {
       try {
         await db.execute(sql`select 1 from venues limit 1`);
       } catch {
-        const { resetDatabase } = await import("@/db/seed");
-        await resetDatabase();
+        // Only one instance seeds; others wait for it to finish.
+        let owner = false;
+        try {
+          await db.execute(sql`create table _init_lock (id int)`);
+          owner = true;
+        } catch {}
+        if (owner) {
+          try {
+            const { resetDatabase } = await import("@/db/seed");
+            await resetDatabase();
+          } finally {
+            await db.execute(sql`drop table if exists _init_lock`);
+          }
+        } else {
+          for (let i = 0; i < 90; i++) {
+            await new Promise((r) => setTimeout(r, 1000));
+            try {
+              const r = await db.execute(sql`select 1 from _init_lock limit 1`).then(() => true, () => false);
+              if (!r) break;
+            } catch {
+              break;
+            }
+          }
+        }
       }
     })().catch((e) => {
       ready = null;
