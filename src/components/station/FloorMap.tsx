@@ -22,7 +22,7 @@ export function FloorMap({ initial, staffName }: { initial: Floor; staffName: st
   const router = useRouter();
   const { data, refresh } = usePoll<Floor>("/api/station/floor", 2500, initial);
   const f = data ?? initial;
-  const now = useNow(15000);
+  const now = useNow(15000, initial.serverTime);
   const [sel, setSel] = useState<string | null>(null);
   const money = (v: number) => formatMoney(v, f.venue.currency);
   const post = async (body: unknown) => {

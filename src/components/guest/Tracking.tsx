@@ -12,7 +12,7 @@ export function TrackingView({ initial, k }: { initial: Tracking; k: string }) {
   const d = data ?? initial;
   const { order, venue, lines, table } = d;
   const money = (v: number) => formatMoney(v, venue.currency);
-  const now = useNow(1000);
+  const now = useNow(1000, initial.serverTime);
   const [assist, setAssist] = useState<null | "waiter" | "bill">(null);
   const prevStatus = useRef(order.status);
   const [notify, setNotify] = useState<"idle" | "on" | "denied">("idle");

@@ -56,6 +56,7 @@ export async function getFloor(venueId: string) {
   });
   const tableLabel = new Map(tables.map((tb) => [tb.id, tb.label]));
   return {
+    serverTime: new Date().toISOString(),
     venue: { id: venue.id, name: venue.name, currency: venue.currency, timezone: venue.timezone },
     areas: areas.map((a) => ({ id: a.id, name: a.name, isOpen: a.isOpen })),
     tables: tableInfo,

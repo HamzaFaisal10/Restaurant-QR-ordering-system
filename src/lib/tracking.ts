@@ -57,6 +57,7 @@ export async function getTracking(orderId: string, token: string) {
   }
 
   return {
+    serverTime: new Date().toISOString(),
     order: {
       id: o.id,
       code: o.code,

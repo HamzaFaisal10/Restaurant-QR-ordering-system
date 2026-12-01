@@ -34,7 +34,7 @@ export function KDS({ initial, staffName }: { initial: Board; staffName: string 
   const [stationId, setStationId] = useState(initial.station.id);
   const { data, refresh, setData } = usePoll<Board>(`/api/station/tickets?station=${stationId}`, 2000, initial);
   const b = data ?? initial;
-  const now = useNow(1000);
+  const now = useNow(1000, initial.serverTime);
   const [sound, setSound] = useState(true);
   const [autoPrint, setAutoPrint] = useState(initial.station.autoPrint);
   const [busyMenu, setBusyMenu] = useState(false);

@@ -192,9 +192,14 @@ export function Icon({ name, className = "h-5 w-5", stroke = "currentColor" }: {
   );
 }
 
-export function useNow(intervalMs = 1000) {
-  const [now, setNow] = useState(() => Date.now());
+/**
+ * Current time, ticking. Pass the server's render time so the first client
+ * render matches the server HTML (no hydration mismatch), then it catches up.
+ */
+export function useNow(intervalMs = 1000, serverTime?: string) {
+  const [now, setNow] = useState(() => (serverTime ? new Date(serverTime).getTime() : Date.now()));
   useEffect(() => {
+    setNow(Date.now());
     const id = setInterval(() => setNow(Date.now()), intervalMs);
     return () => clearInterval(id);
   }, [intervalMs]);
