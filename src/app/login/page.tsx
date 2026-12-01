@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LoginForm } from "@/components/admin/LoginForms";
+import { PendingButton } from "@/components/PendingButton";
 import { quickLogin } from "./actions";
 
 export const metadata = { title: "Log in" };
@@ -22,17 +23,17 @@ export default function LoginPage() {
             <span className="h-px flex-1 bg-line" />
           </div>
           <form action={quickLogin} className="mt-3 grid grid-cols-2 gap-2.5">
-            <button name="venue" value="saffron-ember" className="h-12 rounded-xl border border-field text-[14px] font-semibold">
-              Continue as owner
-            </button>
+            <PendingButton name="venue" value="saffron-ember" className="h-12 rounded-xl border border-field text-[14px] font-semibold">
+                  Continue as owner
+                </PendingButton>
             <a href="/api/station/quick?venue=saffron-ember" className="grid h-12 place-items-center rounded-xl border border-field text-[14px] font-semibold">
               Continue as kitchen
             </a>
           </form>
           <form action={quickLogin} className="mt-2.5">
-            <button name="venue" value="chai-khana-social" className="h-11 w-full rounded-xl bg-stone text-[13.5px] font-semibold text-ink-2">
-              Owner of Chai Khana Social, Karachi (PKR · Urdu)
-            </button>
+            <PendingButton name="venue" value="chai-khana-social" className="h-11 w-full rounded-xl bg-stone text-[13.5px] font-semibold text-ink-2">
+                  Owner of Chai Khana Social, Karachi (PKR · Urdu)
+                </PendingButton>
           </form>
           <div className="mt-5 rounded-2xl bg-stone p-3.5 text-[13.5px] leading-relaxed text-ink-2">
             Kitchen, bar or floor staff? Open the <Link href="/station" className="font-semibold text-paprika">station screen</Link> on the venue tablet and enter your PIN.

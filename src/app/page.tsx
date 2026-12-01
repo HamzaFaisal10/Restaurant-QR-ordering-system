@@ -4,6 +4,7 @@ import QRCode from "qrcode";
 import * as t from "@/db/schema";
 import { baseUrl } from "@/lib/baseurl";
 import { db } from "@/lib/data";
+import { PendingButton } from "@/components/PendingButton";
 import { quickLogin } from "./login/actions";
 
 export const dynamic = "force-dynamic";
@@ -201,13 +202,13 @@ export default async function Landing() {
                 <p className="mt-1.5 text-[14px] text-[#C9C1BC]">Edit the menu, mark items sold out, schedule specials, print QR table cards, refund an order.</p>
               </div>
               <form action={quickLogin} className="mt-4 flex flex-wrap gap-2">
-                <button name="venue" value="saffron-ember" className="rounded-xl bg-white px-4 py-3 text-[14px] font-semibold text-espresso">
+                <PendingButton name="venue" value="saffron-ember" className="rounded-xl bg-white px-4 py-3 text-[14px] font-semibold text-espresso">
                   Continue as owner
-                </button>
+                </PendingButton>
                 {karachi && (
-                  <button name="venue" value="chai-khana-social" className="rounded-xl bg-[#3A2E2B] px-4 py-3 text-[14px] font-semibold">
-                    Karachi cafe (PKR · Urdu)
-                  </button>
+                  <PendingButton name="venue" value="chai-khana-social" className="rounded-xl bg-[#3A2E2B] px-4 py-3 text-[14px] font-semibold">
+                  Karachi cafe (PKR · Urdu)
+                </PendingButton>
                 )}
               </form>
             </div>
