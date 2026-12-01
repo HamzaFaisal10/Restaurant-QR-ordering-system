@@ -169,8 +169,7 @@ async function insertChunked<T extends Record<string, unknown>>(table: Parameter
 }
 
 export async function resetDatabase() {
-  const drop = TABLES.map((n) => `DROP TABLE IF EXISTS "${n}" CASCADE;`).join("\n");
-  await execRaw(drop);
+  for (const n of TABLES) await execRaw(`DROP TABLE IF EXISTS "${n}" CASCADE`);
   await execRaw(SCHEMA_SQL);
   const passwordHash = await bcrypt.hash(DEFAULT_PASSWORD, 8);
   const summary: Record<string, number> = {};
