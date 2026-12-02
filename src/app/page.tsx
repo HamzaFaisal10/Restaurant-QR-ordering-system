@@ -6,6 +6,7 @@ import { baseUrl } from "@/lib/baseurl";
 import { db } from "@/lib/data";
 import { PendingButton } from "@/components/PendingButton";
 import { quickLogin } from "./login/actions";
+import { LogoMark } from "@/components/Logo";
 
 export const dynamic = "force-dynamic";
 
@@ -72,7 +73,7 @@ export default async function Landing() {
     <div className="bg-white text-espresso">
       <header className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-5 px-6 py-5 md:px-8">
         <Link href="/" className="flex items-center gap-2.5">
-          <span className="grid h-[38px] w-[38px] place-items-center rounded-[11px] bg-paprika font-serif text-[19px] text-white">T</span>
+          <LogoMark size={38} />
           <b className="text-[19px]">TableTap</b>
         </Link>
         <nav aria-label="Main" className="ms-auto flex flex-wrap items-center gap-5 text-[15px]">

@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Icon, Spinner } from "../ui";
+import { LogoMark } from "@/components/Logo";
 
 type V = { id: string; name: string; slug: string; stations: { id: string; name: string; kind: string; open: number }[] };
 
@@ -44,7 +45,7 @@ export function StationLogin({ venues }: { venues: V[] }) {
     <div className="flex min-h-dvh flex-wrap gap-12 bg-espresso px-8 py-10 text-white lg:flex-nowrap lg:px-[72px] lg:py-14">
       <div className="min-w-[300px] flex-1">
         <div className="flex items-center gap-3">
-          <span className="grid h-11 w-11 place-items-center rounded-xl bg-paprika font-serif text-[20px]">T</span>
+          <LogoMark size={44} />
           <span className="text-[18px] font-semibold">TableTap Station</span>
           <a href="/" className="ms-auto text-[14px] text-[#C9C1BC] hover:text-white">
             Back to site

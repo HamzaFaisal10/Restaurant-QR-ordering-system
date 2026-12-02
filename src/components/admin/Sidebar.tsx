@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { logout } from "@/app/login/actions";
 import { Icon } from "../ui";
+import { LogoMark } from "@/components/Logo";
 
 const NAV = [
   { href: "/admin", label: "Dashboard", icon: "grid" },
@@ -25,7 +26,7 @@ export function Sidebar({ venue, user, openOrders }: { venue: { name: string; ci
       {/* Desktop */}
       <nav aria-label="Admin" className="sticky top-0 hidden h-dvh w-[248px] flex-none flex-col gap-1 bg-espresso px-3.5 py-5 text-white lg:flex">
         <Link href="/" className="flex items-center gap-2.5 px-2 pb-4">
-          <span className="grid h-9 w-9 place-items-center rounded-[10px] bg-paprika font-serif text-[18px]">T</span>
+          <LogoMark size={36} />
           <span className="text-[17px] font-bold">TableTap</span>
         </Link>
         <div className="mb-3.5 flex items-center gap-2.5 rounded-xl border border-espresso-3 bg-espresso-2 p-2.5">
@@ -80,7 +81,7 @@ export function Sidebar({ venue, user, openOrders }: { venue: { name: string; ci
       {/* Mobile */}
       <nav aria-label="Admin" className="sticky top-0 z-30 w-full bg-espresso text-white lg:hidden">
         <div className="flex items-center gap-2.5 px-4 py-3">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-paprika font-serif">T</span>
+          <LogoMark size={32} />
           <span className="truncate font-semibold">{venue.name}</span>
           <form action={logout} className="ms-auto">
             <button className="text-[13px] text-[#C9C1BC]">Log out</button>
